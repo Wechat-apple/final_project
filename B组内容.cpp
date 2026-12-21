@@ -28,3 +28,13 @@ void printStartMenu() {
     cout << "2. 输入学号进入系统" << endl;
     cout << "3. 退出" << endl;
 }
+void printOrderHeader() {
+    cout << padRight("订单号", 8) << ' '
+         << padRight("商品编号", 8) << ' '
+         << padRight("商品名称", 24) << ' '
+         << padLeft("成交价(元)", 10) << ' '
+         << padRight("买家学号", 14) << ' '
+         << padRight("卖家学号", 14) << ' '
+         << "状态" << endl;
+    cout << string(88, '-') << endl;
+}
