@@ -21,3 +21,10 @@ void printUserMenu() {
     cout << "14. 切换用户" << endl;
     cout << " 0. 保存并退出" << endl;
 }
+void printStartMenu() {
+    cout << "\n========== 校园二手交易系统 ==========" << endl;
+    cout << "数据文件：" << dataPath << endl;
+    cout << "1. 注册新用户" << endl;
+    cout << "2. 输入学号进入系统" << endl;
+    cout << "3. 退出" << endl;
+}
