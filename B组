@@ -89,3 +89,22 @@ string trim(const string& s) {
  
     return s.substr(begin, end - begin);
 }
+bool parseInteger(const string& text, long long& value) {
+    string s = trim(text);
+    if (s.empty()) {
+        return false;
+    }
+ 
+    stringstream ss(s);
+    long long v;
+    char extra;
+    if (!(ss >> v)) {
+        return false;
+    }
+    if (ss >> extra) {
+        return false;
+    }
+ 
+    value = v;
+    return true;
+}
