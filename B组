@@ -66,3 +66,26 @@ string itemStatusText(int status) {
     }
     return "未知";
 }
+string trim(const string& s) {
+    size_t begin = 0;
+    while (begin < s.size()) {
+        unsigned char c = static_cast<unsigned char>(s[begin]);
+        if (c == ' ' || c == '\t' || c == '\r' || c == '\n') {
+            begin++;
+        } else {
+            break;
+        }
+    }
+ 
+    size_t end = s.size();
+    while (end > begin) {
+        unsigned char c = static_cast<unsigned char>(s[end - 1]);
+        if (c == ' ' || c == '\t' || c == '\r' || c == '\n') {
+            end--;
+        } else {
+            break;
+        }
+    }
+ 
+    return s.substr(begin, end - begin);
+}
