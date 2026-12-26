@@ -38,3 +38,13 @@ void printOrderHeader() {
          << "状态" << endl;
     cout << string(88, '-') << endl;
 }
+void printItemHeader() {
+    cout << padRight("编号", 8) << ' '
+         << padRight("商品名称", 24) << ' '
+         << padRight("类别", 16) << ' '
+         << padRight("成色", 12) << ' '
+         << padLeft("价格(元)", 10) << ' '
+         << padRight("卖家学号", 14) << ' '
+         << "状态" << endl;
+    cout << string(94, '-') << endl;
+}
