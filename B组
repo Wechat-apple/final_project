@@ -48,3 +48,12 @@ void printItemHeader() {
          << "状态" << endl;
     cout << string(94, '-') << endl;
 }
+void printItemRow(const Item& item) {
+    cout << padRight(intToString(item.id), 8) << ' '
+         << padRight(item.name, 24) << ' '
+         << padRight(item.category, 16) << ' '
+         << padRight(item.condition, 12) << ' '
+         << padLeft(formatMoney(item.price), 10) << ' '
+         << padRight(item.sellerId, 14) << ' '
+         << itemStatusText(item.status) << endl;
+}
