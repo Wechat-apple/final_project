@@ -1,0 +1,34 @@
+User* registerUser() {
+    string id;
+    if (!readLine("请输入学号：", id)) {
+        return NULL;
+    }
+    if (id.empty() || id.find('|') != string::npos) {
+        cout << "学号不能为空，也不能包含竖线 |。" << endl;
+        return NULL;
+    }
+    if (findUser(id) != NULL) {
+        cout << "该学号已经注册。" << endl;
+        return NULL;
+    }
+ 
+    string name;
+    if (!readLine("请输入姓名：", name)) {
+        return NULL;
+    }
+    if (name.empty() || name.find('|') != string::npos) {
+        cout << "姓名不能为空，也不能包含竖线 |。" << endl;
+        return NULL;
+    }
+ 
+    User user;
+    user.studentId = id;
+    user.name = name;
+    user.balance = 10000;  // 100.00 元
+ 
+    appendUser(user);
+    autoSave();
+ 
+    cout << "注册成功！初始余额 100.00 元。" << endl;
+    return findUser(id);
+}
