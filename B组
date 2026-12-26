@@ -57,3 +57,12 @@ void printItemRow(const Item& item) {
          << padRight(item.sellerId, 14) << ' '
          << itemStatusText(item.status) << endl;
 }
+string itemStatusText(int status) {
+    if (status == 0) {
+        return "在售";
+    }
+    if (status == 1) {
+        return "已售出";
+    }
+    return "未知";
+}
