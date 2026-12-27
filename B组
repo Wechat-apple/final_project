@@ -108,3 +108,14 @@ bool parseInteger(const string& text, long long& value) {
     value = v;
     return true;
 }
+bool parseInt(const string& text, int& value) {
+    long long v;
+    if (!parseInteger(text, v)) {
+        return false;
+    }
+    if (v < numeric_limits<int>::min() || v > numeric_limits<int>::max()) {
+        return false;
+    }
+    value = static_cast<int>(v);
+    return true;
+}
