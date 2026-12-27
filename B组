@@ -168,3 +168,8 @@ bool parseMoney(const string& text, long long& cents) {
     cents = yuan * 100 + fen;
     return true;
 }
+string intToString(int value) {
+    stringstream ss;
+    ss << value;
+    return ss.str();
+}
