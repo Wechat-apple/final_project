@@ -173,3 +173,15 @@ string intToString(int value) {
     ss << value;
     return ss.str();
 }
+string formatMoney(long long cents) {
+    long long yuan = cents / 100;
+    long long fen = cents % 100;
+ 
+    stringstream ss;
+    ss << yuan << '.';
+    if (fen < 10) {
+        ss << '0';
+    }
+    ss << fen;
+    return ss.str();
+}
