@@ -119,3 +119,52 @@ bool parseInt(const string& text, int& value) {
     value = static_cast<int>(v);
     return true;
 }
+bool parseMoney(const string& text, long long& cents) {
+    string s = trim(text);
+    if (s.empty()) {
+        return false;
+    }
+ 
+    // 只允许最多一个小数点
+    size_t dot = s.find('.');
+    if (dot != string::npos && s.find('.', dot + 1) != string::npos) {
+        return false;
+    }
+ 
+    string whole = (dot == string::npos) ? s : s.substr(0, dot);
+    string frac = (dot == string::npos) ? "" : s.substr(dot + 1);
+ 
+    if (whole.empty() || frac.size() > 2) {
+        return false;
+    }
+ 
+    for (size_t i = 0; i < whole.size(); i++) {
+        if (whole[i] < '0' || whole[i] > '9') {
+            return false;
+        }
+    }
+    for (size_t i = 0; i < frac.size(); i++) {
+        if (frac[i] < '0' || frac[i] > '9') {
+            return false;
+        }
+    }
+ 
+    long long yuan = 0;
+    if (!parseInteger(whole, yuan) || yuan < 0) {
+        return false;
+    }
+ 
+    long long fen = 0;
+    if (frac.size() == 1) {
+        fen = (frac[0] - '0') * 10;
+    } else if (frac.size() == 2) {
+        fen = (frac[0] - '0') * 10 + (frac[1] - '0');
+    }
+ 
+    if (yuan > (numeric_limits<long long>::max() - fen) / 100) {
+        return false;
+    }
+ 
+    cents = yuan * 100 + fen;
+    return true;
+}
