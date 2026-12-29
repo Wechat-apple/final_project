@@ -75,17 +75,23 @@ void printItemRow(const Item& item) {
          << padRight(item.sellerId, 14) << ' '
          << itemStatusText(item.status) << endl;
 }
+// 把商品状态码转换为中文文本：0=在售，1=已售出，其他=未知
 string itemStatusText(int status) {
+    // 状态码 0：在售
     if (status == 0) {
         return "在售";
     }
+    // 状态码 1：已售出
     if (status == 1) {
         return "已售出";
     }
+    // 其他状态码：统一显示“未知”
     return "未知";
 }
+// 去掉字符串首尾的空白字符（空格、制表符、回车、换行），保留中间空白
 string trim(const string& s) {
     size_t begin = 0;
+     // 从左边开始，跳过所有前导空白字符，begin 指向第一个有效字符
     while (begin < s.size()) {
         unsigned char c = static_cast<unsigned char>(s[begin]);
         if (c == ' ' || c == '\t' || c == '\r' || c == '\n') {
@@ -96,6 +102,7 @@ string trim(const string& s) {
     }
  
     size_t end = s.size();
+    // 从右边开始，跳过所有尾部空白字符，end 指向有效内容的末尾之后
     while (end > begin) {
         unsigned char c = static_cast<unsigned char>(s[end - 1]);
         if (c == ' ' || c == '\t' || c == '\r' || c == '\n') {
@@ -104,36 +111,46 @@ string trim(const string& s) {
             break;
         }
     }
- 
+
+    // 截取 [begin, end) 区间，就是去掉首尾空白后的字符串
     return s.substr(begin, end - begin);
 }
+// 把整段字符串解析为 long long，整段必须都是合法整数
 bool parseInteger(const string& text, long long& value) {
     string s = trim(text);
     if (s.empty()) {
         return false;
     }
- 
+
+    // 用 stringstream 按十进制解析整数
     stringstream ss(s);
     long long v;
     char extra;
+    // 一个整数都读不出来，说明格式非法
     if (!(ss >> v)) {
         return false;
     }
+    // 整数后面还能读到字符，说明有多余内容（如 12abc）
     if (ss >> extra) {
         return false;
     }
- 
+    
+    // 全部合法才写回 value，并返回成功
     value = v;
     return true;
 }
+// 把字符串解析为 int，并检查是否超出 int 的取值范围
 bool parseInt(const string& text, int& value) {
     long long v;
+    // 先解析成范围更大的 long long，避免直接转换时溢出
     if (!parseInteger(text, v)) {
         return false;
     }
+    // 超出 int 能表示的范围就判为非法
     if (v < numeric_limits<int>::min() || v > numeric_limits<int>::max()) {
         return false;
     }
+    // 范围检查通过后再转成 int 并写回 value
     value = static_cast<int>(v);
     return true;
 }
