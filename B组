@@ -1,10 +1,16 @@
 //负责内容：基础工具函数、输入函数、显示表格、启动与功能菜单打印
+
+
+// 打印登录后的功能菜单和当前用户信息（只负责显示，不读取输入）
 void printUserMenu() {
+    //显示系统标题
     cout << "\n========== 校园二手交易系统 ==========" << endl;
+    //显示当前用户的学号、姓名和余额（余额从“分”转成“元”）
     cout << "当前用户：" << currentUser->studentId
          << "  " << currentUser->name
          << "    余额：" << formatMoney(currentUser->balance) << " 元" << endl;
     cout << "----------------------------------------" << endl;
+    // 列出 1～14 号功能，以及 0 号“保存并退出”
     cout << " 1. 浏览在售商品" << endl;
     cout << " 2. 查询商品" << endl;
     cout << " 3. 购买商品" << endl;
@@ -21,14 +27,19 @@ void printUserMenu() {
     cout << "14. 切换用户" << endl;
     cout << " 0. 保存并退出" << endl;
 }
+// 打印程序启动菜单（只负责显示，不读取输入）
 void printStartMenu() {
     cout << "\n========== 校园二手交易系统 ==========" << endl;
+    // 显示当前数据文件路径
     cout << "数据文件：" << dataPath << endl;
+    // 列出可选的三个操作
     cout << "1. 注册新用户" << endl;
     cout << "2. 输入学号进入系统" << endl;
     cout << "3. 退出" << endl;
 }
+// 打印订单表格表头，列宽要与订单数据行的输出保持一致
 void printOrderHeader() {
+    // 按固定宽度输出各列：成交价右对齐，其余左对齐
     cout << padRight("订单号", 8) << ' '
          << padRight("商品编号", 8) << ' '
          << padRight("商品名称", 24) << ' '
@@ -36,9 +47,12 @@ void printOrderHeader() {
          << padRight("买家学号", 14) << ' '
          << padRight("卖家学号", 14) << ' '
          << "状态" << endl;
+    // 输出 88 个短横线作为表头分隔线
     cout << string(88, '-') << endl;
 }
+// 打印商品表格表头，各列宽度要与 printItemRow 的输出保持一致
 void printItemHeader() {
+    // 按固定宽度输出表头：文本列左对齐，价格列右对齐
     cout << padRight("编号", 8) << ' '
          << padRight("商品名称", 24) << ' '
          << padRight("类别", 16) << ' '
@@ -46,9 +60,13 @@ void printItemHeader() {
          << padLeft("价格(元)", 10) << ' '
          << padRight("卖家学号", 14) << ' '
          << "状态" << endl;
+    // 输出 94 个短横线作为表头分隔线
     cout << string(94, '-') << endl;
 }
+// 打印一行商品信息，各列宽度与 printItemHeader 的表头一致
 void printItemRow(const Item& item) {
+    // 按表头宽度逐列输出：编号、名称、类别、成色左对齐
+    // 价格右对齐（格式化为两位小数），卖家学号左对齐，最后输出状态
     cout << padRight(intToString(item.id), 8) << ' '
          << padRight(item.name, 24) << ' '
          << padRight(item.category, 16) << ' '
