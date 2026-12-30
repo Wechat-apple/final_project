@@ -228,3 +228,22 @@ string formatMoney(long long cents) {
     ss << fen;
     return ss.str();
 }
+// 计算字符串在控制台中的显示宽度（GBK 编码下汉字占 2 格）
+int displayWidth(const string& s) {
+    // width 累加显示宽度，i 是当前处理的字节下标
+    int width = 0;
+    size_t i = 0;
+    while (i < s.size()) {
+        unsigned char c = static_cast<unsigned char>(s[i]);
+        // ASCII 字符只占 1 个字节，显示宽度为 1 格
+        if (c < 0x80) {
+            width += 1;
+            i += 1;
+        } else {
+            // GBK 中一个汉字占两个字节，控制台显示为两格
+            width += 2;
+            i += 2;
+        }
+    }
+    return width;
+}
