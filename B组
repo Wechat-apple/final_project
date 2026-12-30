@@ -165,58 +165,66 @@ bool parseMoney(const string& text, long long& cents) {
     if (dot != string::npos && s.find('.', dot + 1) != string::npos) {
         return false;
     }
- 
+    // 按小数点把字符串拆成整数部分 whole 和小数部分 frac
     string whole = (dot == string::npos) ? s : s.substr(0, dot);
     string frac = (dot == string::npos) ? "" : s.substr(dot + 1);
- 
+    // 整数部分不能为空；小数部分最多两位，即最多精确到“分”
     if (whole.empty() || frac.size() > 2) {
         return false;
     }
- 
+    // 整数部分每一位都必须是数字字符 0～9
     for (size_t i = 0; i < whole.size(); i++) {
         if (whole[i] < '0' || whole[i] > '9') {
             return false;
         }
     }
+    // 小数部分每一位也必须是数字字符 0～9
     for (size_t i = 0; i < frac.size(); i++) {
         if (frac[i] < '0' || frac[i] > '9') {
             return false;
         }
     }
- 
+    // 把整数部分转为 long long 类型的“元”，且不能为负
     long long yuan = 0;
     if (!parseInteger(whole, yuan) || yuan < 0) {
         return false;
     }
- 
+    // 把小数部分换算成“分”：一位小数乘 10，两位小数按十进制组合
     long long fen = 0;
     if (frac.size() == 1) {
         fen = (frac[0] - '0') * 10;
     } else if (frac.size() == 2) {
         fen = (frac[0] - '0') * 10 + (frac[1] - '0');
     }
- 
+    // 检查 yuan*100+fen 是否会超出 long long 能表示的最大值
     if (yuan > (numeric_limits<long long>::max() - fen) / 100) {
         return false;
     }
- 
+    // 元换算成分：1 元 = 100 分
     cents = yuan * 100 + fen;
     return true;
 }
+// 整数转字符串（C++98 没有 to_string，用 stringstream 实现）
 string intToString(int value) {
+    // 把整数 value 写入字符串流
     stringstream ss;
     ss << value;
+    // 取出流中的字符串并返回
     return ss.str();
 }
+// 把以“分”为单位的金额格式化为“元”，固定保留两位小数
 string formatMoney(long long cents) {
+    // 拆分出整数部分“元”和小数部分“分”
     long long yuan = cents / 100;
     long long fen = cents % 100;
  
     stringstream ss;
     ss << yuan << '.';
+    // 分不足两位时在前面补 0，如 5 分输出为 0.05
     if (fen < 10) {
         ss << '0';
     }
+    // 输出两位的“分”
     ss << fen;
     return ss.str();
 }
