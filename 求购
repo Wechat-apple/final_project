@@ -1,0 +1,14 @@
+void showAllWanteds() {
+    if (wantedHead == NULL) {
+        cout << "暂无求购信息。" << endl;
+        return;
+    }
+ 
+    for (WantedNode* p = wantedHead; p != NULL; p = p->next) {
+        cout << "\n求购编号：" << p->data.wantedId << endl;
+        cout << "求购人：" << p->data.buyerId << endl;
+        cout << "关键词：" << p->data.keyword << endl;
+        cout << "预算：" << formatMoney(p->data.budget) << " 元" << endl;
+        showMatches(p->data);
+    }
+}
